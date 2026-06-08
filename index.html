@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Prevent flash of wrong theme -->
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("prompt_academy_theme") || "dark");</script>
+    
+    <!-- SEO & Metadata -->
+    <title>MASTER PROMPT HACKS ⚡ — Unlock Your AI Superpowers</title>
+    <meta name="description" content="ยกระดับการทำงานและปลดล็อกศักยภาพสูงสุดของ Generative AI ด้วยเทคนิคเขียน Power Prompt 4 เสาหลักแห่งความเป็นเลิศ">
+    <meta name="keywords" content="Gemini, Prompt, Prompt Engineering, เขียนพร้อมพ์, Master Prompt, AI Hacks">
+    
+    <!-- External Stylesheets & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS styles link -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        kanit: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        gemini: {
+                            blue: '#1a73e8',
+                            purple: '#c520a3',
+                            orange: '#ea4335',
+                            dark: '#070b19',
+                            card: '#0d162f'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Glowing Background Particles & Orbs -->
+    <div class="cyber-grid-bg" aria-hidden="true"></div>
+    <div class="terminal-scanlines" aria-hidden="true"></div>
+
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-blue-600/5 blur-[130px] -z-10" aria-hidden="true"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-purple-600/5 blur-[130px] -z-10" style="animation-delay: 1.5s;" aria-hidden="true"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="fixed w-full z-50 glass-panel border-b-0 transition-all duration-300" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                        <i class="fa-solid fa-wand-magic-sparkles text-gradient text-xl" aria-hidden="true"></i>
+                        <span class="font-extrabold text-xs sm:text-sm md:text-base tracking-wider text-white">MASTER <span class="text-gradient">PROMPT HACKS</span> <span class="text-yellow-400 animate-pulse">⚡</span></span>
+                    </div>
+                    
+                    <!-- Desktop Navigation Menu (Premium Button Tabs) -->
+                    <div class="hidden md:flex items-center gap-3">
+                        <a href="#pillars" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/60 hover:bg-slate-900 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 hover:border-slate-700">
+                            <i class="fa-solid fa-graduation-cap"></i> 4 เสาหลัก
+                        </a>
+                        <a href="#builder" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/60 hover:bg-slate-900 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 hover:border-slate-700">
+                            <i class="fa-solid fa-keyboard"></i> ลองสร้าง Prompt
+                        </a>
+                        <a href="#gems-hub" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/60 hover:bg-slate-900 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 hover:border-slate-700">
+                            <i class="fa-solid fa-gem"></i> สร้าง Gem ด้วยตัวเอง
+                        </a>
+                        <a href="#examples" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/60 hover:bg-slate-900 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 hover:border-slate-700">
+                            <i class="fa-solid fa-box-open"></i> กรณีศึกษา
+                        </a>
+                        <a href="#tips" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/60 hover:bg-slate-900 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 hover:border-slate-700">
+                            <i class="fa-solid fa-lightbulb"></i> เคล็ดลับ Google
+                        </a>
+
+                        <!-- Theme Toggle Button (Desktop) -->
+                        <button id="theme-toggle-desktop" onclick="toggleThemeMode()" class="theme-toggle-btn" aria-label="สลับโหมดสว่าง/มืด" title="Bright / Dark Mode">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="flex md:hidden items-center gap-2">
+                        <!-- Theme Toggle (Mobile) -->
+                        <button id="theme-toggle-mobile" onclick="toggleThemeMode()" class="theme-toggle-btn" aria-label="สลับโหมดสว่าง/มืด" title="Bright / Dark Mode">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white p-2 focus:outline-none" aria-label="เปิดเมนู">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 border-t border-slate-900/60 bg-slate-950/95 backdrop-blur-xl space-y-2">
+                <a href="#pillars" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-purple-400 w-5"></i> 4 เสาหลัก
+                </a>
+                <a href="#builder" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-keyboard text-purple-400 w-5"></i> ลองสร้าง Prompt
+                </a>
+                <a href="#gems-hub" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-gem text-purple-400 w-5"></i> สร้าง Gem ด้วยตัวเอง
+                </a>
+                <a href="#examples" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-box-open text-purple-400 w-5"></i> กรณีศึกษา
+                </a>
+                <a href="#tips" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-purple-400 w-5"></i> เคล็ดลับ Google
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==========================================================================
+       SECTION 1: FUTURISTIC LOGIN GATE (CYBERPUNK TERMINAL VIEW)
+       ========================================================================== -->
+    <section id="login-view" class="min-h-screen flex items-center justify-center p-4 relative z-30">
+        <div class="w-full max-w-xl perspective-container">
+            <div class="glass-panel p-6 md:p-8 rounded-3xl border border-slate-800 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-hidden tilt-card cyber-panel-glow">
+                
+                <!-- Scanner flickering lights -->
+                <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-gemini opacity-65 cyber-flicker"></div>
+                
+                <div class="text-center mb-8">
+                    <!-- Master Prompt Hacks Glowing Crest Logo -->
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-900 border border-slate-700/80 mb-4 shadow-[0_0_20px_var(--theme-primary-glow)]">
+                        <i class="fa-solid fa-shield-halved text-3xl text-gradient cyber-flicker"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-wide text-white leading-relaxed">
+                        MASTER <span class="text-yellow-400 animate-pulse">⚡</span><br><span class="text-gradient">PROMPT HACKS</span>
+                    </h2>
+                    <p class="text-slate-400 font-light text-xs mt-2 leading-relaxed">
+                        ปลดล็อกศักยภาพ AI สุดขีด — เขียน Prompt แบบมือโปร ได้ผลลัพธ์ระดับโลก <br>
+                        <span class="text-yellow-500/70">(เฉพาะผู้ได้รับสิทธิ์เข้าใช้งานระบบเท่านั้น)</span>
+                    </p>
+                </div>
+
+                <!-- Input block -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="corp-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            <i class="fa-solid fa-envelope mr-1.5 text-slate-500"></i> ใส่อีเมลส่วนงานองค์กรของคุณ
+                        </label>
+                        <input type="email" id="corp-email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-purple-500 text-sm font-light text-center accent-border-theme tracking-wide" placeholder="username@bafs.co.th" required>
+                    </div>
+
+                    <!-- Domain selector chips (Fast filling - Highly Interactive!) -->
+                    <div>
+                        <span class="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-tags mr-1"></i> แท็กกรอกโดเมนบริษัทลูกย่อยด่วน:
+                        </span>
+                        <div class="flex flex-wrap gap-1.5 justify-center">
+                            <button data-domain="bafs.co.th" class="domain-tag px-2.5 py-1 rounded-lg text-[10px] font-medium border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-600 transition-colors">@bafs (ส่วนกลาง)</button>
+                            <button data-domain="bc.co.th" class="domain-tag px-2.5 py-1 rounded-lg text-[10px] font-medium border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-600 transition-colors">@bc (Clean Energy)</button>
+                            <button data-domain="bi.co.th" class="domain-tag px-2.5 py-1 rounded-lg text-[10px] font-medium border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-600 transition-colors">@bi (Innovation)</button>
+                            <button data-domain="bpt.co.th" class="domain-tag px-2.5 py-1 rounded-lg text-[10px] font-medium border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-600 transition-colors">@bpt (Pipeline)</button>
+                            <button data-domain="bps.co.th" class="domain-tag px-2.5 py-1 rounded-lg text-[10px] font-medium border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-600 transition-colors">@bps (Professional)</button>
+                            <button data-domain="tarco.co.th" class="domain-tag px-2.5 py-1 rounded-lg text-[10px] font-medium border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-600 transition-colors">@tarco (Aviation)</button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Domain Validation Feedback Widget -->
+                    <div class="text-center pt-2">
+                        <span id="login-feedback-badge" class="text-xs text-slate-500 inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock text-slate-600"></i> ยืนยันตัวตน Secure Gate ⚡
+                        </span>
+                    </div>
+
+                    <button onclick="tryLogin()" id="login-submit-btn" class="w-full bg-gradient-gemini text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-[0_0_25px_var(--theme-primary-glow)] transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5 mt-6">
+                        <i class="fa-solid fa-fingerprint"></i> ยอมรับความปลอดภัย & ลงชื่อเข้าใช้
+                    </button>
+                </div>
+
+                <!-- Simulated Loading Console progress widget (starts hidden) -->
+                <div id="login-progress-wrapper" class="mt-6 border border-slate-800/80 bg-slate-950/80 rounded-xl p-4 hidden" style="display: none;">
+                    <div class="flex items-center justify-between mb-3 text-[10px] text-slate-500 font-mono">
+                        <span>CENTRAL ENGINE: ONLINE</span>
+                        <span>MASTER HACKS SECURE GATE v4.0</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="loading-cyber-circle flex-shrink-0"></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-300">กำลังยืนยันความปลอดภัย...</h4>
+                            <p class="text-xs text-slate-500 font-light">โปรดรอการถอดรหัสเชื่อมต่อฐานข้อมูลรายบุคคล</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loading-cyber-bar mb-3">
+                        <div class="loading-cyber-bar-fill"></div>
+                    </div>
+                    
+                    <div id="login-logs-panel" class="bg-slate-950 p-3 rounded-lg border border-slate-900/60 max-h-[110px] overflow-y-auto text-slate-400 font-mono text-[10px] leading-relaxed select-none">
+                        <!-- Log lines printed in runtime by JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECTION 2: SECURE WORKSPACE CORE (SHOWN ONLY AFTER AUTH)
+       ========================================================================== -->
+    <div id="app-workspace" class="hidden" style="display: none;">
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20">
+
+            <!-- ==========================================================================
+               SUB-SECTION: DYNAMIC EMPLOYEES DASHBOARD (WOW FACTOR PROFILE)
+               ========================================================================== -->
+            <section class="mb-12 perspective-container reveal-on-scroll">
+                <div class="glass-panel p-6 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden tilt-card cyber-panel-glow">
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500/30 to-transparent"></div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        
+                        <!-- Left col: Personal ID Card -->
+                        <div class="flex items-center gap-4 pb-6 lg:pb-0 lg:border-r lg:border-slate-800/80 pr-4">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-700/60 flex items-center justify-center flex-shrink-0 relative shadow-[0_0_15px_var(--theme-primary-glow)]">
+                                <i class="fa-solid fa-user-gear text-2xl accent-text-theme"></i>
+                                <span id="user-corporate-badge" class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md text-[8px] font-bold uppercase corporate-glow-badge">PRO</span>
+                            </div>
+                            <div class="min-w-0 flex-grow">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">บัญชีพนักงานผ่านสิทธิ์</span>
+                                <h3 id="user-profile-email" class="text-sm font-bold text-white truncate">username@bafs.co.th</h3>
+                                <p id="user-profile-subsidiary" class="text-xs text-slate-450 font-light truncate mt-0.5">Bangkok Aviation Fuel Services</p>
+                            </div>
+                        </div>
+
+                        <!-- Mid col: Level & XP Level Progress Bar -->
+                        <div class="pb-6 lg:pb-0 lg:border-r lg:border-slate-800/80 px-0 lg:px-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <span id="stat-level-title" class="text-xs font-semibold text-purple-300">Bronze Writer (ระดับเริ่มต้น)</span>
+                                </div>
+                                <span id="stat-level-num" class="text-xs font-black accent-text-theme">Lv. 1</span>
+                            </div>
+                            
+                            <!-- Level Progress bar -->
+                            <div class="h-2 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                <div id="stat-bar-fill" class="progress-bar-glow h-full" style="width: 0%;"></div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center mt-1.5">
+                                <span class="text-[9px] text-slate-500 font-light">ป้อนพร้อมพ์หรือขัดเกลาเพื่อเพิ่มแต้ม XP</span>
+                                <span id="stat-xp-progress" class="text-[10px] text-slate-400 font-mono font-medium">0/100 XP</span>
+                            </div>
+                        </div>
+
+                        <!-- Right col: Personal Statistics and Log out button -->
+                        <div class="flex items-center justify-between pl-0 lg:pl-6">
+                            <div class="grid grid-cols-3 gap-6 text-center flex-grow pr-4">
+                                <div>
+                                    <h4 id="stat-prompts-count" class="text-xl font-black text-white">0</h4>
+                                    <p class="text-[9px] text-slate-500 font-semibold uppercase tracking-wider mt-0.5">สร้างสรรค์</p>
+                                </div>
+                                <div>
+                                    <h4 id="stat-copied-count" class="text-xl font-black text-white">0</h4>
+                                    <p class="text-[9px] text-slate-500 font-semibold uppercase tracking-wider mt-0.5">คัดลอก</p>
+                                </div>
+                                <div>
+                                    <h4 id="stat-optimized-count" class="text-xl font-black text-white">0</h4>
+                                    <p class="text-[9px] text-slate-500 font-semibold uppercase tracking-wider mt-0.5">เกลา AI</p>
+                                </div>
+                            </div>
+                            
+                            <button onclick="logout()" class="px-4 py-2.5 rounded-xl border border-red-500/20 bg-red-500/5 hover:bg-red-500/10 text-red-400 hover:text-red-300 text-xs font-semibold transition-all duration-300 flex-shrink-0 flex items-center gap-1.5">
+                                <i class="fa-solid fa-power-off"></i> ออกระบบ
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hero Headline Block -->
+            <section class="text-center mb-16 relative overflow-hidden py-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-sm text-purple-300 mb-6 animate-float">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75" aria-hidden="true"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+                    </span>
+                    ⚡ Hack Your Prompts — Unlock Genius-Level AI
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-4" style="line-height: 1.45;">
+                    เขียน Prompt ให้เป็น <br class="hidden md:block">
+                    <span class="text-gradient animate-gradient-x">ทำงานให้ไวขึ้น 10 เท่า</span>
+                </h1>
+                
+                <p class="max-w-2xl text-base md:text-lg text-slate-350 mx-auto font-light leading-relaxed">
+                    เรียนรู้สูตรลับการสื่อสารกับ Gemini เพื่อยกระดับความสามารถในการวิเคราะห์ข้อมูล ร่างเอกสาร และเขียนโค้ดอย่างมือโปร
+                </p>
+            </section>
+
+            <!-- The 4 Pillars Section (with 3D Tilt perspective!) -->
+            <section id="pillars" class="py-12 relative reveal-on-scroll">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-3">4 เสาหลักของ <span class="text-gradient">Prompt ที่สมบูรณ์แบบ</span></h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto font-light text-sm">ส่วนประกอบสี่มิติที่จำใจต้องกรอกเพื่อให้ AI ได้ข้อสรุปตรงใจมากที่สุด</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 perspective-container">
+                    <!-- Pillar 1 -->
+                    <article class="glass-panel p-6 rounded-2xl border-t-4 border-t-blue-500 hover:transform hover:-translate-y-2 transition-all duration-300 group tilt-card">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-tie text-xl text-blue-400" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1.5">1. Persona</h3>
+                        <p class="text-xs text-blue-300 mb-2.5 font-medium">บทบาท (คุณคือใคร?)</p>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">กำหนดสมมติฐานทางอาชีพเพื่อควบคุมโทนเสียงและความแม่นยำทางความรู้</p>
+                    </article>
+
+                    <!-- Pillar 2 -->
+                    <article class="glass-panel p-6 rounded-2xl border-t-4 border-t-purple-500 hover:transform hover:-translate-y-2 transition-all duration-300 group tilt-card">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-list-check text-xl text-purple-400" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1.5">2. Task</h3>
+                        <p class="text-xs text-purple-300 mb-2.5 font-medium">งานที่ต้องทำ (ทำอะไร?)</p>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">แกนประโยคคำสั่งหลักที่ชี้ประเด็นชัดเจนว่าต้องการให้ทำอะไร</p>
+                    </article>
+
+                    <!-- Pillar 3 -->
+                    <article class="glass-panel p-6 rounded-2xl border-t-4 border-t-pink-500 hover:transform hover:-translate-y-2 transition-all duration-300 group tilt-card">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-crosshairs text-xl text-pink-400" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1.5">3. Context</h3>
+                        <p class="text-xs text-pink-300 mb-2.5 font-medium">บริบท (ข้อมูลหนุน)</p>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">กรอกข้อมูลสนับสนุน เช่น ปัญหา กลุ่มเป้าหมาย หรือขอบเขตงบประมาณ</p>
+                    </article>
+
+                    <!-- Pillar 4 -->
+                    <article class="glass-panel p-6 rounded-2xl border-t-4 border-t-orange-500 hover:transform hover:-translate-y-2 transition-all duration-300 group tilt-card">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-lines text-xl text-orange-400" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1.5">4. Format</h3>
+                        <p class="text-xs text-orange-300 mb-2.5 font-medium">รูปแบบ (ผลลัพธ์แบบไหน?)</p>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">จัดโครงสร้างผลลัพธ์ เช่น ขอเป็นข้อๆ เป็นตารางเปรียบเทียบ หรือโค้ด</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==========================================================================
+               SUB-SECTION: INTERACTIVE PROMPT BUILDER WORKSPACE
+               ========================================================================== -->
+            <section id="builder" class="py-12 relative reveal-on-scroll">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-2">ประกอบร่าง <span class="text-gradient">Power Prompt</span> ประจำสายงาน</h2>
+                    <p class="text-slate-400 text-sm font-light">คัดเลือกตัวกรองแผนกย่อยเพื่อดึงบรีฟที่เหมาะสมกับคุณ หรือเลือกกรอกข้อความเอง</p>
+                </div>
+
+                <!-- Interactive Department Badges -->
+                <nav class="flex flex-wrap justify-center gap-2 mb-8" aria-label="ฟิลเตอร์แผนก">
+                    <button data-dept="all" id="dept-all-btn" class="dept-btn px-4 py-2 rounded-full text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-350 hover:text-white transition-all">ทุกแผนก (General)</button>
+                    <button data-dept="sales" id="dept-sales-btn" class="dept-btn px-4 py-2 rounded-full text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-350 hover:text-white transition-all">📈 งานขาย (Sales)</button>
+                    <button data-dept="marketing" id="dept-marketing-btn" class="dept-btn px-4 py-2 rounded-full text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-350 hover:text-white transition-all">📣 การตลาด (Marketing)</button>
+                    <button data-dept="hr" id="dept-hr-btn" class="dept-btn px-4 py-2 rounded-full text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-350 hover:text-white transition-all">👥 ทรัพยากรบุคคล (HR)</button>
+                    <button data-dept="it_dev" id="dept-it-btn" class="dept-btn px-4 py-2 rounded-full text-xs font-medium border border-slate-800 bg-slate-900/60 text-slate-350 hover:text-white transition-all">💻 ไอที & โปรแกรมเมอร์ (IT/Dev)</button>
+                </nav>
+
+                <!-- Responsive Grid Builders -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    
+                    <!-- Form Selectors (Left side) -->
+                    <div class="glass-panel p-6 md:p-8 rounded-3xl space-y-5 relative overflow-hidden interactive-card border border-slate-800/80 shadow-[0_0_35px_rgba(0,0,0,0.5)]">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-gradient-gemini" aria-hidden="true"></div>
+                        
+                        <!-- Persona Selector -->
+                        <div>
+                            <label for="sel-persona" class="block text-xs font-semibold text-blue-300 mb-1.5">
+                                <i class="fa-solid fa-user-tie mr-1.5" aria-hidden="true"></i>Persona (บทบาท)
+                            </label>
+                            <select id="sel-persona" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 text-xs font-light cursor-pointer">
+                                <!-- Populated dynamically by JS -->
+                            </select>
+                            <div id="custom-input-persona" class="custom-input-container">
+                                <textarea id="custom-persona" rows="2" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3 py-2 text-white text-xs font-light resize-none focus:outline-none" placeholder="พิมพ์บรีฟบทบาทของคุณได้ที่นี่..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Task Selector -->
+                        <div>
+                            <label for="sel-task" class="block text-xs font-semibold text-purple-300 mb-1.5">
+                                <i class="fa-solid fa-list-check mr-1.5" aria-hidden="true"></i>Task (งานหลัก)
+                            </label>
+                            <select id="sel-task" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 text-xs font-light cursor-pointer">
+                                <!-- Populated dynamically by JS -->
+                            </select>
+                            <div id="custom-input-task" class="custom-input-container">
+                                <textarea id="custom-task" rows="2" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3 py-2 text-white text-xs font-light resize-none focus:outline-none" placeholder="พิมพ์รายละเอียดงานหลักที่นี่..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Context Selector -->
+                        <div>
+                            <label for="sel-context" class="block text-xs font-semibold text-pink-300 mb-1.5">
+                                <i class="fa-solid fa-crosshairs mr-1.5" aria-hidden="true"></i>Context (บริบทเสริม)
+                            </label>
+                            <select id="sel-context" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 text-xs font-light cursor-pointer">
+                                <!-- Populated dynamically by JS -->
+                            </select>
+                            <div id="custom-input-context" class="custom-input-container">
+                                <textarea id="custom-context" rows="2" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3 py-2 text-white text-xs font-light resize-none focus:outline-none" placeholder="พิมพ์รายละเอียดข้อมูลสนับสนุนแวดล้อมที่นี่..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Format Selector -->
+                        <div>
+                            <label for="sel-format" class="block text-xs font-semibold text-orange-300 mb-1.5">
+                                <i class="fa-solid fa-file-lines mr-1.5" aria-hidden="true"></i>Format (รูปแบบนำเสนอ)
+                            </label>
+                            <select id="sel-format" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 text-xs font-light cursor-pointer">
+                                <!-- Populated dynamically by JS -->
+                            </select>
+                            <div id="custom-input-format" class="custom-input-container">
+                                <textarea id="custom-format" rows="2" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3 py-2 text-white text-xs font-light resize-none focus:outline-none" placeholder="พิมพ์โครงสร้างการเรียงข้อความที่คุณต้องการที่นี่..."></textarea>
+                            </div>
+                        </div>
+
+                        <button onclick="generatePrompt()" id="gen-prompt-btn" class="w-full bg-gradient-gemini text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-[0_0_20px_var(--theme-primary-glow)] transition-all duration-300 flex items-center justify-center gap-2 mt-4 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i> ประกอบร่างเป็น Power Prompt
+                        </button>
+                    </div>
+
+                    <!-- Output Panels (Right side) -->
+                    <div class="space-y-6">
+                        <!-- Primary Output display card -->
+                        <div class="glass-panel p-6 md:p-8 rounded-3xl min-h-[350px] flex flex-col justify-between border border-slate-800/80 shadow-[0_0_35px_rgba(0,0,0,0.5)]">
+                            
+                            <!-- Standard output card wrapper -->
+                            <div id="standard-output-wrapper" class="flex flex-col h-full justify-between flex-grow">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-lg font-bold flex items-center gap-2 text-slate-100">
+                                            <i class="fa-solid fa-message text-purple-400" aria-hidden="true"></i> ผลลัพธ์พร้อมคัดลอก
+                                        </h3>
+                                    </div>
+                                    
+                                    <div class="bg-slate-950/80 rounded-xl p-5 border border-slate-900 shadow-inner overflow-y-auto min-h-[150px] max-h-[220px]">
+                                        <p id="prompt-output" class="text-sm text-slate-400 leading-relaxed font-light italic">
+                                            ป้อนรายละเอียดด้านซ้ายให้พร้อม แล้วกดปุ่มปุ่ม "ประกอบร่างเป็น Power Prompt" เพื่อแสดงผลคำสั่งระดับพรีเมียม...
+                                        </p>
+                                    </div>
+
+                                    <!-- Visual badges grid (starts hidden) -->
+                                    <div id="visual-breakdown" class="mt-4 text-[10px] hidden space-y-1.5" style="display: none;">
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold flex-shrink-0 w-16 text-center">Persona</span> <span id="out-persona" class="text-slate-350 truncate"></span></div>
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold flex-shrink-0 w-16 text-center">Task</span> <span id="out-task" class="text-slate-350 truncate"></span></div>
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold flex-shrink-0 w-16 text-center">Context</span> <span id="out-context" class="text-slate-350 truncate"></span></div>
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 font-semibold flex-shrink-0 w-16 text-center">Format</span> <span id="out-format" class="text-slate-350 truncate"></span></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                                    <button onclick="copyText('prompt-output')" id="copy-btn" class="flex-grow bg-slate-900/90 hover:bg-slate-900 text-white font-medium py-3 rounded-xl border border-slate-800 transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5 hidden" style="display: none;">
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i> คัดลอกพร้อมบรีฟ
+                                    </button>
+                                    <button onclick="optimizePrompt()" class="flex-grow bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-medium py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5 shadow-[0_0_12px_rgba(155,114,203,0.15)]">
+                                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> เกลาแบบ Google Pro
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Optimizer layout panel (starts hidden) -->
+                            <div id="optimizer-section" class="hidden flex flex-col h-full justify-between flex-grow" style="display: none;">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-sm font-bold flex items-center gap-1.5 text-purple-300">
+                                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> สรุปการปรับปรุงสไตล์โครงสร้าง Google 101
+                                        </h3>
+                                        <button onclick="closeOptimizer()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors" title="ย้อนกลับ">
+                                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="optimizer-compare-grid mb-4">
+                                        <!-- Column original -->
+                                        <div class="flex flex-col bg-slate-950 p-4 rounded-xl border border-slate-900 max-h-[170px] overflow-y-auto">
+                                            <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ก่อนปรับปรุง</span>
+                                            <p id="original-prompt-preview" class="text-[11px] text-slate-400 font-light leading-relaxed whitespace-pre-wrap"></p>
+                                        </div>
+                                        
+                                        <!-- Column structured -->
+                                        <div class="flex flex-col bg-purple-950/10 p-4 rounded-xl border border-purple-500/10 max-h-[170px] overflow-y-auto relative">
+                                            <span class="text-[9px] font-semibold uppercase tracking-wider text-purple-400 mb-1">จัดระเบียบองค์กร (Markdown)</span>
+                                            <pre id="optimized-prompt-preview" class="text-[11px] text-slate-200 font-mono whitespace-pre-wrap leading-relaxed"></pre>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button onclick="copyText('optimized-prompt-preview')" class="flex-grow bg-gradient-gemini text-white font-semibold py-3 rounded-xl shadow-md hover:shadow-[0_0_15px_var(--theme-primary-glow)] transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i> คัดลอกคำสั่งเกลาสมบูรณ์
+                                    </button>
+                                    <button onclick="closeOptimizer()" class="bg-slate-900 hover:bg-slate-800 text-slate-350 font-semibold px-4 rounded-xl border border-slate-800 transition-all">
+                                        ย้อนกลับ
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Session History Card (starts hidden) -->
+                        <div id="history-container" class="glass-panel p-6 rounded-3xl hidden border border-slate-800/80 shadow-2xl" style="display: none;">
+                            <h4 class="text-xs font-semibold text-slate-450 mb-3 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i> ประวัติความความจำบรีฟส่วนบุคคล
+                            </h4>
+                            <div id="history-list" class="space-y-2 max-h-[160px] overflow-y-auto pr-1">
+                                <!-- Loaded dynamically in app.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+        </section>
+
+        <!-- ==========================================================================
+           SECTION: GEMS ARCHITECT (GOOGLE GEMINI GEM WORKSPACE SIMULATOR)
+           ========================================================================== -->
+        <section id="gems-hub" class="py-16 relative reveal-on-scroll border-t border-slate-900/80">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-xs text-purple-300 mb-4 animate-float">
+                    <i class="fa-solid fa-gem animate-pulse" aria-hidden="true"></i> ขีดสุดแห่งผู้ช่วยปัญญาประดิษฐ์ในองค์กร
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold mb-3">Gem Studio <span class="text-gradient">ทดลองสร้าง Gem ด้วยตัวเอง</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto font-light text-sm">ทดลองออกแบบบอทผู้ช่วย Gemini ประจำตัวของคุณ เพื่อจดจำบริบทองค์กรและช่วยแก้ไขงานสำคัญได้ทันที</p>
+            </div>
+
+            <!-- Gem Editor Panel Mockup -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl border border-slate-800 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-visible cyber-panel-glow">
+                
+                <!-- Main Header (Mockup Top Bar) -->
+                <div class="flex items-center justify-between pb-5 border-b border-slate-900/60 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-950 border border-slate-800/80 flex items-center justify-center shadow-[0_0_15px_var(--theme-primary-glow)]">
+                            <i class="fa-solid fa-gem text-gradient animate-pulse" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-light block">ระบบสร้างเครื่องมือ AI</span>
+                            <span class="text-base font-bold text-white tracking-wide">Gem ใหม่</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="saveGemConfiguration()" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-slate-400 hover:text-white border border-slate-850 hover:border-slate-700 text-xs font-semibold transition-all duration-300 flex items-center gap-1.5 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> บันทึก Gem
+                    </button>
+                </div>
+
+                <!-- Two-Column Split Layout (Editor vs Live Preview) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    
+                    <!-- Left Column: The Gem Creator Form -->
+                    <div class="space-y-6">
+                        
+                        <!-- Field 1: ชื่อ (Name) -->
+                        <div class="space-y-2">
+                            <label for="gems-name-select" class="block text-xs font-semibold text-slate-350 uppercase tracking-wider">ชื่อ</label>
+                            <select id="gems-name-select" onchange="handleGemFieldChange('name')" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-xs font-light cursor-pointer focus:outline-none focus:border-purple-500">
+                                <option value="" disabled selected>-- เลือกตัวอย่างบทบาท หรือ พิมพ์ชื่อเอง --</option>
+                                <option value="ผู้ช่วยตรวจความปลอดภัย (Safety Assistant)">🛡️ ผู้ช่วยตรวจความปลอดภัย (Safety Assistant)</option>
+                                <option value="ผู้ประเมินคาร์บอนและสิ่งแวดล้อม (Green Assessor)">🌱 ผู้ประเมินคาร์บอนและสิ่งแวดล้อม (Green Assessor)</option>
+                                <option value="ที่ปรึกษาสุขภาพจิตพนักงาน (Employee Coach)">👥 ที่ปรึกษาสุขภาพจิตพนักงาน (Employee Coach)</option>
+                                <option value="custom">✍️ เขียนเอง (Custom Value...)</option>
+                            </select>
+                            
+                            <!-- Hidden Custom input box (starts hidden) -->
+                            <div id="gems-custom-name-container" class="custom-input-container">
+                                <input type="text" id="gems-custom-name" oninput="handleGemFieldChange('custom-name')" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3.5 py-2.5 text-white text-xs font-light focus:outline-none accent-border-theme" placeholder="ตั้งชื่อให้ Gem ของคุณ">
+                            </div>
+                        </div>
+
+                        <!-- Field 2: คำอธิบาย (Description) -->
+                        <div class="space-y-2">
+                            <label for="gems-desc-select" class="block text-xs font-semibold text-slate-350 uppercase tracking-wider">คำอธิบาย</label>
+                            <select id="gems-desc-select" onchange="handleGemFieldChange('desc')" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-xs font-light cursor-pointer focus:outline-none focus:border-purple-500">
+                                <option value="" disabled selected>-- เลือกตัวอย่างคำอธิบาย หรือ พิมพ์คำอธิบายเอง --</option>
+                                <option value="ช่วยวิเคราะห์และประเมินค่าแรงดันและระบบเซ็นเซอร์ท่อขนส่งน้ำมัน">ช่วยวิเคราะห์และประเมินค่าแรงดันและระบบเซ็นเซอร์ท่อขนส่งน้ำมัน</option>
+                                <option value="ช่วยตรวจเช็คประสิทธิภาพแผงโซลาร์และคำนวณ CO2 Offset">ช่วยตรวจเช็คประสิทธิภาพแผงโซลาร์และคำนวณ CO2 Offset</option>
+                                <option value="ช่วยแนะนำแนวทาง Hybrid Work และกิจกรรมบำบัดฟื้นฟูสุขภาพจิตพนักงาน">ช่วยแนะนำแนวทาง Hybrid Work และกิจกรรมบำบัดฟื้นฟูสุขภาพจิตพนักงาน</option>
+                                <option value="custom">✍️ เขียนเอง (Custom Value...)</option>
+                            </select>
+                            
+                            <!-- Hidden Custom description textarea (starts hidden) -->
+                            <div id="gems-custom-desc-container" class="custom-input-container">
+                                <textarea id="gems-custom-desc" rows="2" oninput="handleGemFieldChange('custom-desc')" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3.5 py-2.5 text-white text-xs font-light focus:outline-none resize-none accent-border-theme" placeholder="อธิบายลักษณะและสิ่งที่ Gem ของคุณทำได้"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Field 3: คำสั่ง (Instructions) -->
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-1.5">
+                                <label for="gems-instructions-input" class="block text-xs font-semibold text-slate-350 uppercase tracking-wider">คำสั่ง</label>
+                                <i class="fa-solid fa-circle-info text-slate-500 text-[10px] cursor-help" title="บรีฟทิศทาง บทบาท ความปลอดภัย และรูปแบบข้อความที่จะให้ Gem ปฏิบัติร่วมด้วย" aria-hidden="true"></i>
+                            </div>
+                            
+                            <!-- Textarea container with embedded control toolbar -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden focus-within:border-purple-500 focus-within:shadow-[0_0_12px_var(--theme-primary-glow)] transition-all">
+                                <textarea id="gems-instructions-input" rows="8" class="w-full bg-transparent border-0 rounded-t-xl px-4 py-3 text-white text-xs font-light focus:outline-none resize-none leading-relaxed placeholder-slate-700" placeholder="ตัวอย่าง: คุณเป็นนักพืชสวนที่มีความรู้เรื่องสนามหญ้าธรรมชาติและพืชพื้นเมือง คุณช่วยออกแบบและวางแผนสวนหย่อมที่ใช้น้ำน้อย เวลาทำงาน คุณจะพิจารณาถึงเมือง สภาพดินฟ้าอากาศ แล้วก็พืชพื้นเมืองด้วย คุณมีความรู้ สบายๆ และเป็นกันเอง"></textarea>
+                                
+                                <!-- Toolbar controls (Undo / Redo / Refine AI) -->
+                                <div class="flex items-center justify-between px-3 py-2 bg-slate-950 border-t border-slate-900/60 select-none">
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="undoGemInstruction()" class="p-1.5 text-slate-500 hover:text-white rounded hover:bg-slate-900 transition-colors" title="Undo"><i class="fa-solid fa-rotate-left text-[11px]" aria-hidden="true"></i></button>
+                                        <button onclick="redoGemInstruction()" class="p-1.5 text-slate-500 hover:text-white rounded hover:bg-slate-900 transition-colors" title="Redo"><i class="fa-solid fa-rotate-right text-[11px]" aria-hidden="true"></i></button>
+                                    </div>
+                                    
+                                    <button onclick="refineGemInstruction()" class="p-1.5 text-slate-500 hover:text-purple-400 rounded hover:bg-purple-950/15 transition-colors flex items-center gap-1.5 text-[10px] accent-text-theme" title="เกลาคำสั่งวิศวกรพร้อมพ์แบบ Google Pro">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-[11px]" aria-hidden="true"></i>
+                                        <span class="font-medium text-[9px]">เกลาคำสั่ง AI</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Field 4: เครื่องมือเริ่มต้น -->
+                        <div class="space-y-2 relative" id="gems-tools-dropdown-container">
+                            <div class="flex items-center gap-1.5">
+                                <label class="block text-xs font-semibold text-slate-350 uppercase tracking-wider">เครื่องมือเริ่มต้น</label>
+                                <i class="fa-solid fa-circle-info text-slate-500 text-[10px] cursor-help" title="ปลดล็อกสิทธิพิเศษเพื่อขยายขอบเขตการดึงความรอบรู้จากอินเทอร์เน็ตภายนอก" aria-hidden="true"></i>
+                            </div>
+                            <div class="relative">
+                                <button type="button" onclick="toggleToolsDropdown(event)" id="gems-tools-custom-trigger" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 text-xs font-light cursor-pointer flex items-center justify-between transition-all select-none">
+                                    <span id="gems-tools-selected-content" class="flex items-center gap-2.5">
+                                        <i class="fa-solid fa-circle-minus text-slate-400 text-[14px]"></i>
+                                        <span class="text-slate-200">ไม่มีเครื่องมือเริ่มต้น</span>
+                                    </span>
+                                    <i class="fa-solid fa-chevron-down text-slate-500 text-[10px] transition-transform duration-200" id="gems-tools-chevron"></i>
+                                </button>
+                                
+                                <div id="gems-tools-custom-menu" class="hidden absolute left-0 right-0 mt-1.5 bg-slate-950/95 border border-slate-850 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.6)] z-50 py-1 transition-all max-h-[300px] overflow-y-auto backdrop-blur-xl">
+                                    <!-- Option 1: ไม่มีเครื่องมือเริ่มต้น -->
+                                    <div onclick="selectToolOption('none')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="none">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-circle-minus text-[11px]"></i>
+                                            </span>
+                                            <span>ไม่มีเครื่องมือเริ่มต้น</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon"></i>
+                                    </div>
+                                    <!-- Option 2: สร้างรูปภาพ -->
+                                    <div onclick="selectToolOption('image')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="image">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-palette text-[11px]"></i>
+                                            </span>
+                                            <span>สร้างรูปภาพ</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon hidden" style="display: none;"></i>
+                                    </div>
+                                    <!-- Option 3: สร้างวิดีโอ -->
+                                    <div onclick="selectToolOption('video')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="video">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-clapperboard text-[11px]"></i>
+                                            </span>
+                                            <span>สร้างวิดีโอ</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon hidden" style="display: none;"></i>
+                                    </div>
+                                    <!-- Option 4: Canvas -->
+                                    <div onclick="selectToolOption('canvas')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="canvas">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-square-plus text-[11px]"></i>
+                                            </span>
+                                            <span>Canvas</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon hidden" style="display: none;"></i>
+                                    </div>
+                                    <!-- Option 5: Deep Research -->
+                                    <div onclick="selectToolOption('deep-research')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="deep-research">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-atom text-[11px]"></i>
+                                            </span>
+                                            <span>Deep Research</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon hidden" style="display: none;"></i>
+                                    </div>
+                                    <!-- Option 6: สร้างเพลง -->
+                                    <div onclick="selectToolOption('music')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="music">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-music text-[11px]"></i>
+                                            </span>
+                                            <span>สร้างเพลง</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon hidden" style="display: none;"></i>
+                                    </div>
+                                    <!-- Option 7: การเรียนรู้แบบมีคำแนะนำ -->
+                                    <div onclick="selectToolOption('guided')" class="gems-tool-option flex items-center justify-between px-4 py-3 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-250 select-none group" data-value="guided">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-slate-200 transition-colors">
+                                                <i class="fa-solid fa-book-open text-[11px]"></i>
+                                            </span>
+                                            <span>การเรียนรู้แบบมีคำแนะนำ</span>
+                                        </span>
+                                        <i class="fa-solid fa-circle-check text-purple-500 text-sm check-icon hidden" style="display: none;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="gems-tools-select" value="none">
+                        </div>
+
+                        <!-- Field 5: ความรู้ (Knowledge reference) -->
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-1.5">
+                                <label class="block text-xs font-semibold text-slate-350 uppercase tracking-wider">ความรู้</label>
+                                <i class="fa-solid fa-circle-info text-slate-500 text-[10px] cursor-help" title="อัปโหลดรายงานหรือคู่มือเพื่อเป็นข้อมูลอ้างอิงเชิงลึก ห้ามหลอนออกนอกเนื้อหา" aria-hidden="true"></i>
+                            </div>
+                            
+                            <div id="gems-knowledge-box" class="border border-dashed border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center bg-slate-950/40 relative min-h-[90px] transition-all">
+                                
+                                <!-- File Upload Trigger Prompt -->
+                                <div id="gems-upload-prompt" class="flex flex-col items-center gap-2 text-center relative w-full justify-center">
+                                    <span class="text-[10px] text-slate-500 font-light">ป้อนไฟล์เอกสารเพิ่มเติมเพื่ออ้างอิงเป็นสมองคลังความรู้</span>
+                                    <div class="relative inline-block" id="gems-knowledge-dropdown-container">
+                                        <button onclick="toggleKnowledgeMenu(event)" type="button" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-650 flex items-center justify-center transition-all shadow-md mt-1 select-none focus:outline-none">
+                                            <i class="fa-solid fa-plus text-xs transition-transform duration-200" id="gems-knowledge-plus-icon"></i>
+                                        </button>
+                                        
+                                        <div id="gems-knowledge-menu" class="hidden absolute left-1/2 -translate-x-1/2 bottom-11 w-48 bg-slate-950/95 border border-slate-800 rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.7)] z-50 py-1 transition-all backdrop-blur-xl">
+                                            <!-- Option 1: อัปโหลดไฟล์ -->
+                                            <div onclick="selectKnowledgeSource('upload')" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-300 hover:text-slate-100 select-none group">
+                                                <i class="fa-solid fa-paperclip text-slate-400 group-hover:text-slate-200 transition-colors w-4 text-center text-sm"></i>
+                                                <span>อัปโหลดไฟล์</span>
+                                            </div>
+                                            <!-- Option 2: เพิ่มจากไดรฟ์ -->
+                                            <div onclick="selectKnowledgeSource('drive')" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-300 hover:text-slate-100 select-none group">
+                                                <i class="fa-brands fa-google-drive text-slate-400 group-hover:text-slate-200 transition-colors w-4 text-center text-sm"></i>
+                                                <span>เพิ่มจากไดรฟ์</span>
+                                            </div>
+                                            <!-- Option 3: Photos -->
+                                            <div onclick="selectKnowledgeSource('photos')" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-300 hover:text-slate-100 select-none group">
+                                                <i class="fa-solid fa-images text-slate-400 group-hover:text-slate-200 transition-colors w-4 text-center text-sm"></i>
+                                                <span>Photos</span>
+                                            </div>
+                                            <!-- Option 4: นำเข้าโค้ด -->
+                                            <div onclick="selectKnowledgeSource('code')" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-300 hover:text-slate-100 select-none group">
+                                                <i class="fa-solid fa-code text-slate-400 group-hover:text-slate-200 transition-colors w-4 text-center text-sm"></i>
+                                                <span>นำเข้าโค้ด</span>
+                                            </div>
+                                            <!-- Option 5: NotebookLM -->
+                                            <div onclick="selectKnowledgeSource('notebooklm')" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-900/60 cursor-pointer transition-colors text-xs text-slate-300 hover:text-slate-100 select-none group">
+                                                <i class="fa-solid fa-book text-slate-400 group-hover:text-slate-200 transition-colors w-4 text-center text-sm"></i>
+                                                <span>NotebookLM</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Live Loading Progress Bar (starts hidden) -->
+                                <div id="gems-uploading-indicator" class="hidden flex flex-col items-center gap-2 w-full px-4" style="display: none;">
+                                    <div class="flex items-center justify-between text-[9px] text-purple-400 font-mono w-full">
+                                        <span>UPLOADING SECURE FILE...</span>
+                                        <span id="gems-upload-percent">0%</span>
+                                    </div>
+                                    <div class="h-1 w-full bg-slate-900 rounded-full overflow-hidden">
+                                        <div id="gems-upload-progress" class="progress-bar-glow h-full transition-all duration-300" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- File Chips Output container (starts hidden) -->
+                                <div id="gems-file-chips" class="hidden flex flex-wrap gap-2 w-full" style="display: none;">
+                                    <!-- Loaded in runtime by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Gems Preview & Composition -->
+                    <div class="glass-panel p-6 md:p-8 rounded-3xl border border-slate-800/80 shadow-[inset_0_1px_5px_rgba(255,255,255,0.02)] flex flex-col justify-between min-h-[520px] bg-slate-950/20">
+                        <div id="gems-preview-wrapper" class="flex flex-col h-full justify-between flex-grow">
+                            
+                            <!-- 1. UNNAMED VIEW (starts visible) -->
+                            <div id="gems-unnamed-preview" class="flex flex-col items-center justify-center flex-grow py-12 text-center h-full min-h-[350px]">
+                                <div class="w-16 h-16 rounded-full bg-slate-950 border border-slate-900 flex items-center justify-center mb-4 text-slate-700 shadow-inner">
+                                    <i class="fa-solid fa-gem text-3xl opacity-20" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-400 tracking-wide">พรีวิวโครงสร้าง Gem</h4>
+                                <p class="text-[11px] text-slate-500 font-light mt-1.5 leading-relaxed">หากจะดูตัวอย่างโครงสร้าง Gem ให้ตั้งชื่อด้านซ้ายก่อน</p>
+                            </div>
+
+                            <!-- 2. ACTIVE PREVIEW COMPOSITION (starts hidden) -->
+                            <div id="gems-standard-output" class="hidden flex flex-col flex-grow h-full min-h-[350px]" style="display: none;">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3 border-b border-slate-900/60 pb-3">
+                                        <h3 class="text-sm font-bold flex items-center gap-2 text-slate-100">
+                                            <i class="fa-solid fa-gem text-purple-400" aria-hidden="true"></i> ผลลัพธ์โครงสร้าง Gem อัจฉริยะ
+                                        </h3>
+                                        <span id="gems-preview-subsidiary" class="px-2 py-0.5 rounded text-[8px] font-bold uppercase corporate-glow-badge">PRO</span>
+                                    </div>
+                                    
+                                    <div class="bg-slate-950/80 rounded-xl p-5 border border-slate-900 shadow-inner overflow-y-auto min-h-[170px] max-h-[220px]">
+                                        <p id="gems-prompt-output" class="text-[11px] text-slate-400 leading-relaxed font-light italic">
+                                            ป้อนรายละเอียดด้านซ้ายให้พร้อม เพื่อแสดงผลการประกอบโครงสร้าง Gem ระดับพรีเมียม...
+                                        </p>
+                                    </div>
+
+                                    <!-- Visual badges grid (starts hidden) -->
+                                    <div id="gems-visual-breakdown" class="mt-4 text-[10px] space-y-1.5 hidden" style="display: none;">
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold flex-shrink-0 w-16 text-center">บทบาท</span> <span id="out-gem-name" class="text-slate-350 truncate"></span></div>
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold flex-shrink-0 w-16 text-center">คำอธิบาย</span> <span id="out-gem-desc" class="text-slate-355 truncate"></span></div>
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold flex-shrink-0 w-16 text-center">เครื่องมือ</span> <span id="out-gem-tool" class="text-slate-355 truncate">ไม่มีเครื่องมือเริ่มต้น</span></div>
+                                        <div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 font-semibold flex-shrink-0 w-16 text-center">ความรู้</span> <span id="out-gem-knowledge" class="text-slate-355 truncate">ไม่มีไฟล์อ้างอิง</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                                    <button onclick="copyText('gems-prompt-output')" id="gems-copy-btn" class="flex-grow bg-slate-900/90 hover:bg-slate-900 text-white font-medium py-3 rounded-xl border border-slate-800 transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5 hidden" style="display: none;">
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i> คัดลอกข้อความบรีฟ Gem
+                                    </button>
+                                    <button onclick="optimizeGemPrompt()" class="flex-grow bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-medium py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5 shadow-[0_0_12px_rgba(155,114,203,0.15)]">
+                                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> เกลาโดย Google AI Pro
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Gems Optimizer layout panel (starts hidden) -->
+                            <div id="gems-optimizer-section" class="hidden flex flex-col h-full justify-between flex-grow text-xs" style="display: none;">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3 border-b border-slate-900/60 pb-3">
+                                        <h3 class="text-sm font-bold flex items-center gap-1.5 text-purple-300">
+                                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> สรุปการปรับปรุงสไตล์โครงสร้าง Google Pro
+                                        </h3>
+                                        <button onclick="closeGemOptimizer()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors" title="ย้อนกลับ">
+                                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="optimizer-compare-grid mb-4">
+                                        <!-- Column original -->
+                                        <div class="flex flex-col bg-slate-950 p-4 rounded-xl border border-slate-900 max-h-[170px] overflow-y-auto">
+                                            <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ก่อนปรับปรุง</span>
+                                            <p id="gems-original-prompt-preview" class="text-[11px] text-slate-400 font-light leading-relaxed whitespace-pre-wrap"></p>
+                                        </div>
+                                        
+                                        <!-- Column structured -->
+                                        <div class="flex flex-col bg-purple-950/10 p-4 rounded-xl border border-purple-500/10 max-h-[170px] overflow-y-auto relative">
+                                            <span class="text-[9px] font-semibold uppercase tracking-wider text-purple-400 mb-1">จัดระเบียบองค์กร (Markdown)</span>
+                                            <pre id="gems-optimized-prompt-preview" class="text-[11px] text-slate-200 font-mono whitespace-pre-wrap leading-relaxed"></pre>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button onclick="copyText('gems-optimized-prompt-preview')" class="flex-grow bg-gradient-gemini text-white font-semibold py-3 rounded-xl shadow-md hover:shadow-[0_0_15px_var(--theme-primary-glow)] transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i> คัดลอกคำสั่งเกลาสมบูรณ์
+                                    </button>
+                                    <button onclick="closeGemOptimizer()" class="bg-slate-900 hover:bg-slate-800 text-slate-350 font-semibold px-4 rounded-xl border border-slate-800 transition-all">
+                                        ย้อนกลับ
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Case Studies Section (With 3D Tilt perspective!) -->
+        <section id="examples" class="py-16 relative reveal-on-scroll">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-extrabold mb-3">เปรียบเทียบผลลัพธ์ <span class="text-red-400">Basic</span> vs <span class="text-gradient">Power Prompt</span></h2>
+                <p class="text-slate-450 max-w-2xl mx-auto font-light text-sm">ดูผลลัพธ์การเติมสารบริบทที่ทำให้ประหยัดเวลาแก้ไขและลดความคลาดเคลื่อนได้จริง</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Case study 1 -->
+                <article class="space-y-4">
+                    <h4 class="text-lg font-bold text-center text-slate-200">งาน: ร่างคำทักทายและแจ้งข่าวสารส่งสินค้าช้า</h4>
+                    
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-red-500/10 relative">
+                        <div class="absolute -top-3 left-6 bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">Before (บรีฟปกติทั่วไป)</div>
+                        <p class="text-slate-450 mt-2 text-xs font-light">"ช่วยเขียนอีเมลขอโทษลูกค้าที่ส่งหูฟังล่าช้าให้หน่อยครับ"</p>
+                        <p class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-light">
+                            ⚠️ ปัญหา: ข้อความสั้นเกินไป ขาดสาเหตุ ขาดข้อชดเชยที่จูงใจลูกค้า ไม่สามารถหยิบไปส่งหาลูกค้าได้ทันที
+                        </p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-950/15 to-purple-950/15 border border-purple-500/20 p-6 rounded-2xl relative shadow-[0_0_20px_rgba(155,114,203,0.05)]">
+                        <div class="absolute -top-3 left-6 bg-gradient-gemini text-white px-3 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">After (บรีฟระดับ Power Prompt)</div>
+                        <p class="text-slate-300 mt-2 text-xs font-light leading-relaxed">
+                            "ทำหน้าที่เป็น <span class="text-blue-300 font-semibold">Customer Relations</span> ช่วย <span class="text-purple-300 font-semibold">เขียนอีเมลแสดงความเสียใจกรณีส่งมอบหูฟังช้า</span> เนื่องจาก <span class="text-pink-300 font-semibold">ชิ้นส่วนขาดแคลนชิปจากสภาวะตลาด</span> แนะนำระบุ <span class="text-orange-300 font-semibold">ข้อเสนอชดเชย 3 ข้อสั้นๆ (คืนเงินเต็มจำนวน, รอต่อรับส่วนลด 15%, หรือรับสินค้ารุ่นเทียบเคียง) คุมความยาว 3 ย่อหน้าด้วยความเข้าใจ</span>"
+                        </p>
+                        <p class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-350 font-light">
+                            ✅ ผลลัพธ์: ได้เนื้อหาสง่างาม สุภาพ พร้อมใช้งาน และมีตัวช่วยชดเชยที่ปกป้องความสัมพันธ์กับลูกค้าองค์กร
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Case study 2 -->
+                <article class="space-y-4">
+                    <h4 class="text-lg font-bold text-center text-slate-200">งาน: วางแผนเฟสปฏิบัติการการตลาด</h4>
+                    
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-red-500/10 relative">
+                        <div class="absolute -top-3 left-6 bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">Before (บรีฟปกติทั่วไป)</div>
+                        <p class="text-slate-450 mt-2 text-xs font-light">"คิดไอเดียแผนการตลาดโปรโมทร้านกาแฟเปิดใหม่แถวออฟฟิศให้หน่อยครับ"</p>
+                        <p class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-light">
+                            ⚠️ ปัญหา: ได้โครงงานกว้างมากๆ ซึ่งอาจจะไม่เหมาะกับสเปกงบประมาณจริงของเจ้าของร้าน
+                        </p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-950/15 to-purple-950/15 border border-purple-500/20 p-6 rounded-2xl relative shadow-[0_0_20px_rgba(155,114,203,0.05)]">
+                        <div class="absolute -top-3 left-6 bg-gradient-gemini text-white px-3 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">After (บรีฟระดับ Power Prompt)</div>
+                        <p class="text-slate-300 mt-2 text-xs font-light leading-relaxed">
+                            "คุณคือ <span class="text-blue-300 font-semibold">Chief Marketing Officer</span> ช่วย <span class="text-purple-300 font-semibold">ออกแบบแผนการตลาด 3 เดือน</span> สำหรับ <span class="text-pink-300 font-semibold">ร้านกาแฟโมเดิร์นเปิดใหม่ย่านออฟฟิศเขตสีลม เพื่อเน้นเจาะกลุ่มคนทำงานออฟฟิศช่วงเช้า</span> โดยขอความกรุณาสรุป <span class="text-orange-300 font-semibold">มาในสไตล์ตารางแจกแจงกิจกรรมหลัก ช่องทางโฆษณา และดัชนีชี้วัด KPIs ของแคมเปญ</span>"
+                        </p>
+                        <p class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-350 font-light">
+                            ✅ ผลลัพธ์: ได้ตารางแผนงานพร้อมปฏิทินปฏิบัติการ และมีตัวชี้วัดที่เป็นระบบพร้อมพรีเซนต์ผู้เกี่ยวข้องได้ทันที
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5 Google Tips Section -->
+        <section id="tips" class="py-16 bg-slate-950 border-t border-slate-900 relative reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-3">
+                        <i class="fa-solid fa-lightbulb text-yellow-400 mr-1.5" aria-hidden="true"></i>5 กฎทองเขียนพร้อมพ์ <span class="text-gradient">จาก Google</span>
+                    </h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto font-light text-sm">แนวปฏิบัติที่ดีเพื่อจูนความฉลาดปัญญาประดิษฐ์ให้ตอบคำถามได้ตรงจุดโดยไร้ข้อสับสน</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Tip 1 -->
+                    <article class="glass-panel p-6 rounded-2xl flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 text-sm font-bold text-blue-400">1</div>
+                        <div>
+                            <h4 class="text-base font-bold mb-1">สื่อสารอย่างเป็นธรรมชาติ</h4>
+                            <p class="text-xs text-slate-450 font-light leading-relaxed">พิมพ์เสมือนกำลังบรีฟเพื่อนร่วมงานอย่างจริงใจ ใช้คำพูดประโยคสมบูรณ์ ไม่จำเป็นต้องพึ่งภาษารหัสย่อที่ซับซ้อน</p>
+                        </div>
+                    </article>
+
+                    <!-- Tip 2 -->
+                    <article class="glass-panel p-6 rounded-2xl flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 text-sm font-bold text-purple-400">2</div>
+                        <div>
+                            <h4 class="text-base font-bold mb-1">เจาะจงเป้าประสงค์</h4>
+                            <p class="text-xs text-slate-450 font-light leading-relaxed">แจงรายละเอียดภารกิจหลักให้ตรงจุด (เช่น เปลี่ยนรูปแบบ, สรุปใจความ, ปรึกษาเชิงเปรียบเทียบ) พร้อมให้บริบทมากที่สุด</p>
+                        </div>
+                    </article>
+
+                    <!-- Tip 3 -->
+                    <article class="glass-panel p-6 rounded-2xl flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 text-sm font-bold text-pink-400">3</div>
+                        <div>
+                            <h4 class="text-base font-bold mb-1">กระชับหลีกเลี่ยงความเยิ่นเย้อ</h4>
+                            <p class="text-xs text-slate-450 font-light leading-relaxed">เลี่ยงการใช้คำศัพท์ขยายฟุ่มเฟือยซับซ้อนซึ่งอาจส่งผลให้ความสำคัญและเป้าหมายของคำสั่งไขว้เขวไปจากปกติ</p>
+                        </div>
+                    </article>
+
+                    <!-- Tip 4 -->
+                    <article class="glass-panel p-6 rounded-2xl flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 text-sm font-bold text-orange-400">4</div>
+                        <div>
+                            <h4 class="text-base font-bold mb-1">หมั่นป้อนผลตอบกลับโต้ตอบ</h4>
+                            <p class="text-xs text-slate-450 font-light leading-relaxed">หากผลลัพธ์ยังไม่ถูกใจ สามารถสั่งงานต่อเนื่องพิมพ์สั่งเพิ่มรายละเอียดขอบเขตที่ต้องการแก้ได้ เช่น "ทำให้สั้นลง" หรือ "ใช้ภาษาขำขันขึ้น"</p>
+                        </div>
+                    </article>
+
+                    <!-- Tip 5 -->
+                    <article class="glass-panel p-6 rounded-2xl flex gap-4 items-start lg:col-span-2 border border-purple-500/20 shadow-[0_0_15px_rgba(155,114,203,0.05)]">
+                        <div class="w-8 h-8 rounded-full bg-gradient-gemini flex items-center justify-center flex-shrink-0 text-sm font-bold text-white">5</div>
+                        <div>
+                            <h4 class="text-base font-bold mb-1 text-white">ใช้เครื่องมือเกลาคำสั่ง Google (Pro Tip)</h4>
+                            <p class="text-xs text-slate-350 font-light leading-relaxed">ให้ป้อนข้อความคำสั่งวิเศษนี้เพื่อเกลาพร้อมพ์ปกติของคุณ: <span class="bg-slate-950 px-2 py-0.5 rounded text-pink-300 border border-slate-800 font-mono text-[10px]">"Make this a power prompt: [ข้อความเดิมของคุณ]"</span> แล้ว AI จะแปลงเป็นสูตรเกลาระดับวิศวกรให้คุณทันที!</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 py-10 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-gradient text-xl" aria-hidden="true"></i>
+                    <span class="font-extrabold text-lg text-white">MASTER <span class="text-gradient">PROMPT HACKS</span> ⚡</span>
+                </div>
+                <p class="text-slate-500 text-xs font-light leading-relaxed">ปลดล็อกพลัง AI สุดขีด — เขียน Prompt แบบมือโปรระดับโลก</p>
+                <p class="text-slate-600 text-[10px] mt-2 font-mono">Secured Sandbox Environment • Powered by Gemini Engine • 2026</p>
+            </div>
+        </footer>
+
+        </main>
+    </div>
+
+    <!-- Web Application Logic link -->
+    <script src="app.js"></script>
+    <script>
+        // Custom Navbar scroll shadows & back-to-top button show/hide
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                if (window.scrollY > 15) {
+                    nav.classList.add('shadow-2xl', 'bg-slate-950/85', 'border-b', 'border-slate-900/60');
+                    nav.classList.remove('border-b-0');
+                } else {
+                    nav.classList.remove('shadow-2xl', 'bg-slate-950/85', 'border-b', 'border-slate-900/60');
+                    nav.classList.add('border-b-0');
+                }
+            }
+
+            const backToTopBtn = document.getElementById('back-to-top');
+            if (backToTopBtn) {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            }
+        });
+
+        // Mobile Menu Toggles
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const btnIcon = document.querySelector("#mobile-menu-btn i");
+            if (menu) {
+                if (menu.classList.contains("hidden")) {
+                    menu.classList.remove("hidden");
+                    if (btnIcon) {
+                        btnIcon.classList.remove("fa-bars");
+                        btnIcon.classList.add("fa-xmark");
+                    }
+                } else {
+                    menu.classList.add("hidden");
+                    if (btnIcon) {
+                        btnIcon.classList.remove("fa-xmark");
+                        btnIcon.classList.add("fa-bars");
+                    }
+                }
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const btnIcon = document.querySelector("#mobile-menu-btn i");
+            if (menu) {
+                menu.classList.add("hidden");
+                if (btnIcon) {
+                    btnIcon.classList.remove("fa-xmark");
+                    btnIcon.classList.add("fa-bars");
+                }
+            }
+        }
+
+        // Intercept navigation clicks if not logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.nav-btn, #mobile-menu a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const savedEmail = localStorage.getItem("prompt_academy_current_user");
+                    if (!savedEmail && !activeEmail) {
+                        e.preventDefault();
+                        closeMobileMenu();
+                        showToast("🔒 กรุณาลงชื่อเข้าใช้งานด้วยอีเมลองค์กรก่อนรับชมบทเรียนครับ!", "orange");
+                    }
+                });
+            });
+        });
+
+        // Dynamic Scrollspy to highlight active section in Navbar
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let scrollY = window.pageYOffset;
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 120;
+                const sectionId = current.getAttribute('id');
+                
+                // desktop menu links
+                const activeDesktopLink = document.querySelector(`.hidden.md\\:flex a[href*="${sectionId}"]`);
+                // mobile menu links
+                const activeMobileLink = document.querySelector(`#mobile-menu a[href*="${sectionId}"]`);
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    if (activeDesktopLink) {
+                        activeDesktopLink.classList.add('active');
+                    }
+                    if (activeMobileLink) {
+                        activeMobileLink.classList.add('text-purple-400', 'bg-slate-900');
+                        activeMobileLink.classList.remove('text-slate-300');
+                    }
+                } else {
+                    if (activeDesktopLink) {
+                        activeDesktopLink.classList.remove('active');
+                    }
+                    if (activeMobileLink) {
+                        activeMobileLink.classList.remove('text-purple-400', 'bg-slate-900');
+                        activeMobileLink.classList.add('text-slate-300');
+                    }
+                }
+            });
+        });
+    </script>
+
+    <!-- Floating Scroll-to-Top Button -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-panel border border-slate-800 text-white flex items-center justify-center shadow-2xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 hover:border-purple-500 hover:text-purple-400 hover:-translate-y-0.5 active:scale-95" title="ขึ้นข้างบน">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+</body>
+</html>

@@ -1,0 +1,753 @@
+/* ==========================================================================
+   Gemini Prompt Academy - Modern Sci-Fi Stylesheet (styles.css)
+   Contains Cyberpunk Terminal, Subsidiary Themes, 3D Tilt perspective,
+   Interactive Dashboards, Gems Instruction Builder, Gems Live Chat Preview,
+   and Sleek Toast Animations.
+   ========================================================================== */
+
+/* Design Tokens & Variables */
+:root {
+    --bg-dark: #070b19;
+    --bg-card: rgba(13, 22, 47, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.06);
+    
+    /* Standard theme colors (Gemini Glow) */
+    --accent-glow: #9b72cb;
+    --accent-glow-rgba: rgba(155, 114, 203, 0.15);
+    
+    /* Dynamic Company Accents (Updated dynamically by JS) */
+    --theme-primary: #9b72cb;
+    --theme-primary-glow: rgba(155, 114, 203, 0.2);
+    --theme-primary-rgb: 155, 114, 203;
+}
+
+
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #070b19;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+    border: 2px solid #070b19;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-primary);
+    box-shadow: 0 0 10px var(--theme-primary);
+}
+
+/* Base Reset & Futuristic Font */
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--bg-dark);
+    color: #f1f5f9;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* 1. Cyberpunk Terminal Background */
+.cyber-grid-bg {
+    background-image: 
+        linear-gradient(rgba(18, 30, 68, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 30, 68, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -20;
+    pointer-events: none;
+}
+
+.terminal-scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.15) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* 2. Glassmorphism Sci-Fi Panels */
+.glass-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+    position: relative;
+}
+
+.glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.cyber-panel-glow {
+    box-shadow: 0 0 30px -5px var(--theme-primary-glow), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cyber-panel-glow:hover {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 35px 0px rgba(var(--theme-primary-rgb), 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+/* 3. 3D Tilt Perspective Wrapper & Transform */
+.perspective-container {
+    perspective: 1000px;
+}
+
+.tilt-card {
+    transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+.tilt-card-content {
+    transform: translateZ(20px);
+}
+
+/* 4. Company Subsidiary Accent Badges */
+.corporate-glow-badge {
+    text-shadow: 0 0 10px var(--theme-primary);
+    box-shadow: 0 0 15px var(--theme-primary-glow);
+    border: 1px solid var(--theme-primary);
+    background: rgba(var(--theme-primary-rgb), 0.08);
+}
+
+/* Theme adaptation helpers */
+.accent-border-theme {
+    border-color: rgba(var(--theme-primary-rgb), 0.25);
+}
+.accent-border-theme:focus {
+    border-color: var(--theme-primary) !important;
+    box-shadow: 0 0 12px var(--theme-primary-glow) !important;
+}
+
+.accent-text-theme {
+    color: var(--theme-primary);
+}
+
+.accent-bg-theme {
+    background-color: var(--theme-primary);
+}
+
+/* 5. Glowing Input Border / Select */
+select, input, textarea {
+    background-color: rgba(6, 12, 30, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+select:focus, input:focus, textarea:focus {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 12px var(--theme-primary-glow);
+    outline: none;
+}
+
+/* Text Gradient shine effect */
+.text-gradient {
+    background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 50%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: shine 5s linear infinite;
+}
+
+.bg-gradient-gemini {
+    background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6);
+    background-size: 200% 200%;
+}
+
+/* Custom Textareas */
+.custom-input-container {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease;
+    opacity: 0;
+}
+.custom-input-container.active {
+    max-height: 150px;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+/* 6. Dashboard Leveling Progress Bars */
+.progress-bar-glow {
+    box-shadow: 0 0 10px var(--theme-primary);
+    background: linear-gradient(90deg, #38bdf8, var(--theme-primary));
+}
+
+/* 7. Loading Indicator Widget */
+.loading-cyber-circle {
+    border: 3px solid rgba(255, 255, 255, 0.03);
+    border-top: 3px solid var(--theme-primary);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    box-shadow: 0 0 15px var(--theme-primary-glow);
+}
+
+.loading-cyber-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+.loading-cyber-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, var(--theme-primary));
+    box-shadow: 0 0 10px var(--theme-primary);
+    animation: loading-bar 2.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* 8. History Item transitions */
+.history-item {
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.history-item:hover {
+    transform: translateX(6px);
+    background-color: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 9. Interactive cursor lighting card */
+.interactive-card {
+    position: relative;
+    overflow: hidden;
+}
+.interactive-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(255, 255, 255, 0.03), transparent 40%);
+    z-index: 1;
+    pointer-events: none;
+}
+.interactive-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Department Active Buttons */
+.dept-btn {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+.dept-btn.active {
+    background: rgba(var(--theme-primary-rgb), 0.12);
+    border-color: var(--theme-primary);
+    color: #ffffff;
+    box-shadow: 0 0 15px var(--theme-primary-glow);
+}
+.dept-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: var(--theme-primary);
+    box-shadow: 0 0 8px var(--theme-primary);
+}
+
+/* 10. Gems Interactive Live Chat Preview Panel */
+.gem-chat-bubble-user {
+    background-color: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border-radius: 16px 16px 2px 16px;
+    padding: 0.65rem 0.85rem;
+    max-width: 85%;
+    margin-left: auto;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.gem-chat-bubble-ai {
+    background-color: rgba(var(--theme-primary-rgb), 0.08);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.18);
+    color: #e2e8f0;
+    border-radius: 16px 16px 16px 2px;
+    padding: 0.75rem 0.95rem;
+    max-width: 85%;
+    margin-right: auto;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    position: relative;
+}
+
+.gem-suggested-chip {
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: rgba(6, 12, 30, 0.6);
+    color: #94a3b8;
+    font-size: 9px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+.gem-suggested-chip:hover {
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+    background-color: rgba(var(--theme-primary-rgb), 0.05);
+    box-shadow: 0 0 10px var(--theme-primary-glow);
+}
+
+/* Chat 3-dot typing loader */
+.gem-typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.5rem 0.75rem;
+}
+.gem-typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--theme-primary);
+    border-radius: 50%;
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+.gem-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.gem-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing-bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+/* Toast Messages */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 9999;
+    max-width: 380px;
+    width: calc(100% - 4rem);
+}
+.toast-box {
+    background: rgba(6, 12, 30, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 15px rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #f1f5f9;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.toast-box.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+.toast-box.hide {
+    transform: translateY(-20px) scale(0.9);
+    opacity: 0;
+}
+
+/* Intersection Observer transitions */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Sci-fi Terminal Flickers */
+.cyber-flicker {
+    animation: flicker 4s ease-in-out infinite alternate;
+}
+
+/* Keyframes */
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes loading-bar {
+    0% { width: 0%; }
+    20% { width: 15%; }
+    50% { width: 65%; }
+    80% { width: 85%; }
+    100% { width: 100%; }
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 0.99;
+    }
+    20%, 24%, 55% {
+        opacity: 0.3;
+        text-shadow: none;
+        box-shadow: none;
+    }
+}
+
+@keyframes bounce {
+    from { height: 4px; }
+    to { height: 36px; }
+}
+
+/* 11. Floating Scroll-to-Top Button */
+#back-to-top {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0px var(--theme-primary-glow) !important;
+}
+
+#back-to-top.show {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+
+#back-to-top:hover {
+    border-color: var(--theme-primary) !important;
+    color: var(--theme-primary) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px var(--theme-primary-glow) !important;
+}
+
+/* 12. Premium Navigation Button Tabs */
+.nav-btn {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-btn.active {
+    background: rgba(var(--theme-primary-rgb), 0.1) !important;
+    border-color: var(--theme-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px var(--theme-primary-glow) !important;
+}
+
+/* ==========================================================================
+   13. BRIGHT MODE (Light Theme)
+   Activated via [data-theme="light"] on <html>
+   ========================================================================== */
+
+/* --- Light Mode: Root Variables Override --- */
+[data-theme="light"] {
+    --bg-dark: #f0f2f7;
+    --bg-card: rgba(255, 255, 255, 0.82);
+    --border-glass: rgba(0, 0, 0, 0.08);
+}
+
+/* --- Light Mode: Body & Global Text --- */
+[data-theme="light"] body {
+    background-color: #f0f2f7;
+    color: #1e293b;
+}
+
+/* --- Light Mode: Scrollbar --- */
+[data-theme="light"] ::-webkit-scrollbar-track {
+    background: #e8eaf0;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: #c1c8d4;
+    border: 2px solid #e8eaf0;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-primary);
+}
+
+/* --- Light Mode: Cyberpunk Background --- */
+[data-theme="light"] .cyber-grid-bg {
+    background-image:
+        linear-gradient(rgba(150, 160, 190, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 160, 190, 0.06) 1px, transparent 1px);
+}
+
+[data-theme="light"] .terminal-scanlines {
+    opacity: 0;
+}
+
+/* --- Light Mode: Glass Panels --- */
+[data-theme="light"] .glass-panel {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+[data-theme="light"] .glass-panel:hover {
+    border-color: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="light"] .cyber-panel-glow {
+    box-shadow: 0 4px 20px -4px rgba(var(--theme-primary-rgb), 0.10), 0 1px 4px rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .cyber-panel-glow:hover {
+    border-color: var(--theme-primary);
+    box-shadow: 0 4px 24px rgba(var(--theme-primary-rgb), 0.15), 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Light Mode: Inputs, Selects, Textareas --- */
+[data-theme="light"] select,
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.12) !important;
+    color: #1e293b !important;
+}
+[data-theme="light"] select:focus,
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus {
+    border-color: var(--theme-primary) !important;
+    box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb), 0.12) !important;
+}
+[data-theme="light"] select option {
+    background-color: #fff;
+    color: #1e293b;
+}
+
+/* --- Light Mode: Text Gradient (keep vivid on white) --- */
+[data-theme="light"] .text-gradient {
+    background: linear-gradient(135deg, #0284c7 0%, #7c3aed 50%, #db2777 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="light"] .bg-gradient-gemini {
+    background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #ec4899);
+}
+
+/* --- Light Mode: Corporate Badge --- */
+[data-theme="light"] .corporate-glow-badge {
+    box-shadow: 0 0 8px rgba(var(--theme-primary-rgb), 0.15);
+    background: rgba(var(--theme-primary-rgb), 0.10);
+}
+
+/* --- Light Mode: Toast Messages --- */
+[data-theme="light"] .toast-box {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    color: #1e293b;
+}
+
+/* --- Light Mode: Chat Bubbles --- */
+[data-theme="light"] .gem-chat-bubble-user {
+    background-color: rgba(var(--theme-primary-rgb), 0.08);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.15);
+    color: #1e293b;
+}
+[data-theme="light"] .gem-chat-bubble-ai {
+    background-color: #f8f9fc;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    color: #1e293b;
+}
+[data-theme="light"] .gem-suggested-chip {
+    background-color: #f1f3f8;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #475569;
+}
+[data-theme="light"] .gem-suggested-chip:hover {
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+    background-color: rgba(var(--theme-primary-rgb), 0.06);
+}
+
+/* --- Light Mode: Loading Indicators --- */
+[data-theme="light"] .loading-cyber-circle {
+    border-color: rgba(0, 0, 0, 0.05);
+    border-top-color: var(--theme-primary);
+}
+[data-theme="light"] .loading-cyber-bar {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* --- Light Mode: History Items --- */
+[data-theme="light"] .history-item:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* --- Light Mode: Navigation Buttons --- */
+[data-theme="light"] .nav-btn {
+    border-color: rgba(0, 0, 0, 0.10) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    color: #475569 !important;
+}
+[data-theme="light"] .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #1e293b !important;
+    border-color: rgba(0, 0, 0, 0.18) !important;
+}
+[data-theme="light"] .nav-btn.active {
+    background: rgba(var(--theme-primary-rgb), 0.10) !important;
+    border-color: var(--theme-primary) !important;
+    color: var(--theme-primary) !important;
+}
+
+/* --- Light Mode: Dept Buttons --- */
+[data-theme="light"] .dept-btn {
+    border-color: rgba(0, 0, 0, 0.10);
+    color: #475569;
+}
+[data-theme="light"] .dept-btn.active {
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
+    background: rgba(var(--theme-primary-rgb), 0.08);
+}
+
+/* --- Light Mode: Back To Top --- */
+[data-theme="light"] #back-to-top {
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10) !important;
+    border-color: rgba(0, 0, 0, 0.10) !important;
+    color: #475569 !important;
+}
+[data-theme="light"] #back-to-top:hover {
+    color: var(--theme-primary) !important;
+    border-color: var(--theme-primary) !important;
+}
+
+/* --- Light Mode: Tailwind utility overrides (text/bg/border slate) --- */
+[data-theme="light"] .text-white { color: #0f172a !important; }
+[data-theme="light"] .text-slate-100 { color: #1e293b !important; }
+[data-theme="light"] .text-slate-200 { color: #334155 !important; }
+[data-theme="light"] .text-slate-300 { color: #475569 !important; }
+[data-theme="light"] .text-slate-350 { color: #4b5c72 !important; }
+[data-theme="light"] .text-slate-400 { color: #546580 !important; }
+[data-theme="light"] .text-slate-450 { color: #5c6d82 !important; }
+[data-theme="light"] .text-slate-500 { color: #64748b !important; }
+[data-theme="light"] .text-slate-600 { color: #78849a !important; }
+
+/* BG Overrides */
+[data-theme="light"] .bg-slate-900 { background-color: #e8ecf2 !important; }
+[data-theme="light"] .bg-slate-950 { background-color: #f0f3f8 !important; }
+[data-theme="light"] .bg-slate-950\/60 { background-color: rgba(240, 243, 248, 0.6) !important; }
+[data-theme="light"] .bg-slate-950\/80 { background-color: rgba(240, 243, 248, 0.8) !important; }
+[data-theme="light"] .bg-slate-950\/95 { background-color: rgba(240, 243, 248, 0.95) !important; }
+[data-theme="light"] .bg-slate-900\/60 { background-color: rgba(232, 236, 242, 0.6) !important; }
+
+/* Border Overrides */
+[data-theme="light"] .border-slate-700 { border-color: rgba(0, 0, 0, 0.10) !important; }
+[data-theme="light"] .border-slate-700\/60 { border-color: rgba(0, 0, 0, 0.08) !important; }
+[data-theme="light"] .border-slate-700\/80 { border-color: rgba(0, 0, 0, 0.10) !important; }
+[data-theme="light"] .border-slate-800 { border-color: rgba(0, 0, 0, 0.08) !important; }
+[data-theme="light"] .border-slate-800\/80 { border-color: rgba(0, 0, 0, 0.06) !important; }
+[data-theme="light"] .border-slate-900 { border-color: rgba(0, 0, 0, 0.05) !important; }
+[data-theme="light"] .border-slate-900\/60 { border-color: rgba(0, 0, 0, 0.04) !important; }
+
+/* Floating orb backgrounds: softer */
+[data-theme="light"] .bg-blue-600\/5 { background-color: rgba(37, 99, 235, 0.03) !important; }
+[data-theme="light"] .bg-purple-600\/5 { background-color: rgba(147, 51, 234, 0.03) !important; }
+
+/* Footer */
+[data-theme="light"] footer { background-color: #e8ecf2 !important; }
+
+/* Mobile Menu */
+[data-theme="light"] #mobile-menu {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] #mobile-menu a {
+    color: #475569 !important;
+}
+[data-theme="light"] #mobile-menu a:hover {
+    color: #0f172a !important;
+    background: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Domain Tags */
+[data-theme="light"] .domain-tag {
+    border-color: rgba(0, 0, 0, 0.10) !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    color: #475569 !important;
+}
+[data-theme="light"] .domain-tag:hover {
+    color: #0f172a !important;
+    border-color: rgba(0, 0, 0, 0.20) !important;
+}
+
+/* --- Light Mode: Theme Toggle Button Styling --- */
+.theme-toggle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
+    box-shadow: 0 0 14px var(--theme-primary-glow);
+    transform: scale(1.08);
+}
+.theme-toggle-btn i {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-toggle-btn:active i {
+    transform: rotate(180deg) scale(0.85);
+}
+
+[data-theme="light"] .theme-toggle-btn {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.8);
+    color: #f59e0b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+[data-theme="light"] .theme-toggle-btn:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+}
+
+/* Custom dropdown menu light overrides */
+[data-theme="light"] .gems-custom-menu-panel {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Placeholder text */
+[data-theme="light"] ::placeholder {
+    color: #94a3b8 !important;
+}
